@@ -1,0 +1,11 @@
+Playvault demo catalog
+
+Game headers and featured artwork are sourced from Steam. The numeric filenames identify the app.
+https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/header.jpg
+https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/{app_id}/library_hero.jpg
+Game artwork and trademarks belong to their respective owners. Obtain permission or replace the artwork before publishing commercially.
+
+PlayStation 5 by Howardcorn33, CC0
+https://commons.wikimedia.org/wiki/File:Black_and_white_Playstation_5_base_edition_with_controller.png
+Nintendo Switch by Evan-Amos
+https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.png

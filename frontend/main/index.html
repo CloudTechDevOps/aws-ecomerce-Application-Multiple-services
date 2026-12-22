@@ -5,307 +5,9 @@
   <meta name="author" content="Veera Sir">
 <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Veeraops Ecomerse Hasri website</title>
-  <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/1200px-Google_%22G%22_logo.svg.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
+  <title>Playvault — Games &amp; Consoles</title>
+  <link rel="stylesheet" href="store.css">
   <style>
-    :root {
-      --blue: #2874f0;
-      --deep-blue: #1557d0;
-      --yellow: #ffe500;
-      --ink: #172337;
-      --muted: #667085;
-      --line: #e5e7eb;
-      --soft: #f1f3f6;
-      --white: #fff;
-      --green: #388e3c;
-      font-family: "Google Sans", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--soft); color: var(--ink); }
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    .material-symbols-outlined { font-size: 24px; line-height: 1; }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--white);
-      border-bottom: 1px solid var(--line);
-    }
-    .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 168px minmax(220px, 1fr) auto;
-      gap: 18px;
-      align-items: center;
-      padding: 8px 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--blue);
-    }
-    .brand img { width: 34px; height: 34px; object-fit: contain; }
-    .devops-logo {
-      width: 34px;
-      height: 34px;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #2874f0, #34a853);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(40, 116, 240, .22);
-    }
-    .devops-logo .material-symbols-outlined {
-      font-size: 24px;
-      font-variation-settings: "FILL" 0, "wght" 700, "GRAD" 0, "opsz" 24;
-    }
-    .search {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      height: 44px;
-      padding: 0 14px;
-      border: 2px solid var(--blue);
-      border-radius: 10px;
-      background: #fff;
-    }
-    .search input {
-      border: 0;
-      outline: 0;
-      width: 100%;
-      font-size: 16px;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      white-space: nowrap;
-    }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 0;
-      background: transparent;
-      color: #111827;
-      cursor: pointer;
-      padding: 8px 4px;
-    }
-    .nav-btn.logged-in {
-      color: var(--blue);
-      font-weight: 700;
-    }
-    .cart-count {
-      min-width: 20px;
-      height: 20px;
-      display: inline-grid;
-      place-items: center;
-      border-radius: 999px;
-      background: var(--yellow);
-      color: #111827;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .page {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 10px 16px 40px;
-    }
-    .welcome-strip {
-      margin: 0 0 12px;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #2874f0, #34a853);
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      box-shadow: 0 10px 24px rgba(40, 116, 240, .18);
-    }
-    .project-card {
-      margin: 0 0 14px;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #fff;
-      border: 1px solid var(--line);
-      color: #172337;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, .06);
-    }
-    .project-card span {
-      color: var(--blue);
-    }
-    .category-rail {
-      display: grid;
-      grid-template-columns: repeat(10, minmax(78px, 1fr));
-      gap: 6px;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      overflow-x: auto;
-      padding: 12px 8px 0;
-    }
-    .category {
-      min-width: 82px;
-      display: grid;
-      justify-items: center;
-      gap: 5px;
-      padding: 0 4px 10px;
-      border-bottom: 4px solid transparent;
-      border-top: 0;
-      border-left: 0;
-      border-right: 0;
-      font-size: 13px;
-      font-weight: 500;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-    }
-    .category:hover, .category.active { color: var(--blue); border-color: var(--blue); }
-    .cat-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
-      background: #fff8c5;
-      border: 1px solid #e6d756;
-      color: #172337;
-    }
-    .cat-label {
-      max-width: 86px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .banner-grid {
-      display: grid;
-      grid-template-columns: 1.1fr 1.1fr .8fr;
-      gap: 32px;
-      margin-top: 16px;
-      overflow: hidden;
-    }
-    .banner {
-      min-height: 176px;
-      border-radius: 10px;
-      background: #111827;
-      color: white;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      padding: 22px;
-    }
-    .banner img {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 48%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .banner-content { max-width: 58%; position: relative; z-index: 1; }
-    .banner h2 { margin: 0 0 8px; font-size: 26px; line-height: 1.12; }
-    .banner p { margin: 0 0 14px; color: rgba(255,255,255,.84); }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      border-radius: 4px;
-      padding: 5px 8px;
-      background: var(--yellow);
-      color: #111827;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .banner.gold { background: linear-gradient(120deg, #7a4a13, #d89a35); }
-    .banner.red { background: linear-gradient(120deg, #e13027, #ff7a38); }
-
-    .deal-band {
-      margin-top: 28px;
-      background: linear-gradient(90deg, var(--blue), #0b55f5);
-      border-radius: 12px;
-      padding: 12px;
-      color: white;
-      position: relative;
-      overflow: hidden;
-    }
-    .deal-band h2 { margin: 4px 4px 10px; font-size: 22px; }
-    .product-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: white;
-      border-radius: 8px;
-      padding: 8px;
-    }
-    .product-card {
-      color: #111827;
-      background: #fff;
-      border-radius: 6px;
-      border: 1px solid #eef0f4;
-      overflow: hidden;
-      min-height: 244px;
-      display: flex;
-      flex-direction: column;
-    }
-    .product-card img {
-      width: 100%;
-      height: 150px;
-      object-fit: contain;
-      background: #f7f7f7;
-      padding: 10px;
-    }
-    .product-info { padding: 10px; display: grid; gap: 4px; flex: 1; }
-    .product-title { font-weight: 600; }
-    .product-sub { font-size: 13px; color: var(--muted); }
-    .price { font-weight: 800; color: #111827; }
-    .deal { color: var(--green); font-weight: 700; font-size: 14px; }
-    .add-btn {
-      width: 100%;
-      border: 0;
-      background: var(--yellow);
-      color: #111827;
-      padding: 9px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .services {
-      margin-top: 24px;
-      background: #fff;
-      border-radius: 10px;
-      padding: 18px;
-    }
-    .services h2 { margin: 0 0 14px; font-size: 22px; }
-    .service-grid {
-      display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 10px;
-    }
-    .service-card {
-      display: grid;
-      place-items: center;
-      min-height: 96px;
-      padding: 10px;
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      font-weight: 700;
-      color: #111827;
-      background: #fff;
-      cursor: pointer;
-    }
-    .service-card .material-symbols-outlined { color: var(--blue); margin-bottom: 6px; }
-
     .drawer {
       position: fixed;
       right: 0;
@@ -395,112 +97,37 @@
       margin-bottom:12px;
     }
 
-    @media (max-width: 900px) {
-      .topbar-inner { grid-template-columns: 1fr; gap: 10px; }
-      .nav-actions { justify-content: space-between; }
-      .banner-grid { grid-template-columns: 1fr; gap: 12px; }
-      .product-row { grid-template-columns: repeat(2, 1fr); }
-      .service-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    @media (max-width: 520px) {
-      .product-row, .service-grid { grid-template-columns: repeat(2, 1fr); }
-      .banner-content { max-width: 70%; }
-      .banner img { width: 42%; opacity: .9; }
-    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    
-  <meta name="author" content="Veera Sir">
-<div class="topbar-inner">
-      <a href="/" class="brand">
-        <span class="devops-logo" aria-label="DevOps logo">
-          <span class="material-symbols-outlined">all_inclusive</span>
-        </span>
-        <span>DevOps Store</span>
-      </a>
-      <label class="search">
-        <span class="material-symbols-outlined">search</span>
-        <input id="searchInput" type="search" placeholder="Search for Products, harsi and more">
-      </label>
-      <nav class="nav-actions">
-        <button class="nav-btn" id="loginBtn"><span class="material-symbols-outlined">account_circle</span><span id="loginLabel">Login</span></button>
-        <button class="nav-btn" id="signupBtn"><span class="material-symbols-outlined">person_add</span>Sign up</button>
-        <button class="nav-btn" id="logoutBtn" style="display:none"><span class="material-symbols-outlined">logout</span>Logout</button>
-        <button class="nav-btn" id="ordersBtn"><span class="material-symbols-outlined">receipt_long</span>Orders</button>
-        <button class="nav-btn" id="cartBtn"><span class="material-symbols-outlined">shopping_cart</span>Cart <span class="cart-count" id="cartCount">0</span></button>
-      </nav>
+<header><div class="wrap bar">
+  <a class="brand" href="./"><svg width="35" height="34" viewBox="0 0 36 34" fill="currentColor" aria-hidden="true"><path d="M0 30 10 4h16a9 9 0 0 1 0 18H15l3-7h8a2 2 0 0 0 0-4H15L8 30Z"/><path d="M13 30h10l3-6H16Z"/></svg>Playvault</a>
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="searchInput" aria-label="Search store" type="search" placeholder="Search games or consoles…"></label>
+  <nav>
+    <button id="ordersBtn">Orders</button>
+    <button id="loginBtn"><span id="loginLabel">Login</span></button>
+    <button id="signupBtn">Sign up</button>
+    <button id="logoutBtn" style="display:none">Logout</button>
+    <button id="cartBtn"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>Cart <b id="cartCount">0</b></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="hero" aria-label="Featured games">
+    <div class="eyebrow">★ &nbsp; FEATURED GAME</div>
+    <div aria-live="polite"><h1 id="title"></h1><p id="meta"></p></div>
+    <div class="buy"><button id="featuredAdd">Add to cart</button><strong id="cost"></strong></div>
+    <div class="controls"><span id="dots"></span><button id="prev" aria-label="Previous game">❮</button><button id="next" aria-label="Next game">❯</button></div>
+  </section>
+  <section id="catalog">
+    <div class="toolbar"><h2>Browse store</h2>
+      <div id="filters"><button aria-pressed="true" data-type="">All items</button><button data-type="Digital code">Digital codes</button><button data-type="Game disc">Game discs</button><button data-type="Console">Consoles</button></div>
+      <select aria-label="Sort products" id="sort"><option value="">Featured</option><option value="1">Price ↑</option><option value="-1">Price ↓</option></select>
     </div>
-  </header>
-
-  <main class="page">
-    <div class="welcome-strip">Hi, welcome to Multicloud DevOps with AI Mlops by Veera Sir Naresh IT</div>
-    <div class="project-card"><span>Project:</span> kubernetes-veeraops-ecommerce-microservices-app</div>
-    <section class="category-rail" aria-label="Categories">
-      <a class="category active" href="/"><span class="cat-icon material-symbols-outlined">storefront</span><span class="cat-label">For You</span></a>
-      <a class="category" href="/googleclothes" data-auth-required="true"><span class="cat-icon material-symbols-outlined">checkroom</span><span class="cat-label">Fashion</span></a>
-      <a class="category" href="/phones" data-auth-required="true"><span class="cat-icon material-symbols-outlined">smartphone</span><span class="cat-label">Mobiles</span></a>
-      <a class="category" href="/earphones" data-auth-required="true"><span class="cat-icon material-symbols-outlined">headphones</span><span class="cat-label">Audio</span></a>
-      <a class="category" href="/electronics" data-auth-required="true"><span class="cat-icon material-symbols-outlined">devices</span><span class="cat-label">Electronics</span></a>
-      <a class="category" href="/computers" data-auth-required="true"><span class="cat-icon material-symbols-outlined">laptop_mac</span><span class="cat-label">Computers</span></a>
-      <a class="category" href="/googlegrocery" data-auth-required="true"><span class="cat-icon material-symbols-outlined">grocery</span><span class="cat-label">Grocery</span></a>
-      <a class="category" href="/googlemusic" data-auth-required="true"><span class="cat-icon material-symbols-outlined">music_note</span><span class="cat-label">Music</span></a>
-      <button class="category" id="historyRailBtn" type="button"><span class="cat-icon material-symbols-outlined">receipt_long</span><span class="cat-label">Orders</span></button>
-      <a class="category" href="/electronics" data-auth-required="true"><span class="cat-icon material-symbols-outlined">chair</span><span class="cat-label">Home</span></a>
-    </section>
-
-    <section class="banner-grid">
-      <article class="banner">
-        <div class="banner-content">
-          <span class="badge">SASA LELE</span>
-          <h2>Up to 58% higher FPS</h2>
-          <p>Intel powered gaming laptops and creator machines.</p>
-        </div>
-        <img src="https://www.principledtechnologies.com/benchmarkxprt/spotlight/wp-content/uploads/2019/11/Google-Pixelbook-Go_Face.png" alt="Laptop offer">
-      </article>
-      <article class="banner gold">
-        <div class="banner-content">
-          <span class="badge">LIVE TODAY</span>
-          <h2>Galaxy S25 livestream</h2>
-          <p>8 hour limited deal with card offers.</p>
-        </div>
-        <img src="https://images.samsung.com/is/image/samsung/p6pim/in/sm-s938bzbcins/gallery/in-galaxy-s25-s938-sm-s938bzbcins-thumb-544704736" alt="Phone offer">
-      </article>
-      <article class="banner red">
-        <div class="banner-content">
-          <span class="badge">EARLY ACCESS</span>
-          <h2>Acer Swift Neo OLED</h2>
-          <p>Starts ₹52,990 with instant discount.</p>
-        </div>
-        <img src="https://static-ecapac.acer.com/media/catalog/product/a/c/acer-swift-go-14-sfg14-73-oled-silver-01.png" alt="Acer laptop">
-      </article>
-    </section>
-
-    <section class="deal-band">
-      <h2>Grab or gone</h2>
-      <div class="product-row" id="grabProducts"></div>
-    </section>
-
-    <section class="deal-band">
-      <h2>Popular picks</h2>
-      <div class="product-row" id="popularProducts"></div>
-    </section>
-
-    <section class="services">
-      <h2>Current services</h2>
-      <div class="service-grid">
-        <a class="service-card" href="/phones" data-auth-required="true"><span class="material-symbols-outlined">smartphone</span>Phones</a>
-        <a class="service-card" href="/electronics" data-auth-required="true"><span class="material-symbols-outlined">devices</span>Electronics</a>
-        <a class="service-card" href="/computers" data-auth-required="true"><span class="material-symbols-outlined">laptop_mac</span>Computers</a>
-        <a class="service-card" href="/earphones" data-auth-required="true"><span class="material-symbols-outlined">headphones</span>Earphones</a>
-        <a class="service-card" href="/googleclothes" data-auth-required="true"><span class="material-symbols-outlined">checkroom</span>Fashion</a>
-        <a class="service-card" href="/googlegrocery" data-auth-required="true"><span class="material-symbols-outlined">local_mall</span>Grocery</a>
-        <a class="service-card" href="/googlemusic" data-auth-required="true"><span class="material-symbols-outlined">library_music</span>Music</a>
-        <button class="service-card" id="historyServiceBtn" type="button"><span class="material-symbols-outlined">receipt_long</span>Orders & History</button>
-      </div>
-    </section>
-    <section class="services" id="historySection">
+    <div id="grabProducts"></div>
+    <p id="empty" hidden>No matches. Try another title or platform. <button id="reset">Clear filters</button></p>
+  </section>
+  <footer>Playvault · Demo store <button id="historyServiceBtn">Order history</button></footer>
+    <section class="services" id="historySection" hidden>
       <h2>My orders and payments</h2>
       <div class="service-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));align-items:start">
         <div class="service-card" style="display:block;text-align:left;min-height:220px">
@@ -523,16 +150,16 @@
     </section>
   </main>
 
-  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+  <aside class="drawer" id="cartDrawer">
     <div class="drawer-header">
       <strong>Your Cart</strong>
-      <button class="icon-only" id="closeCart" aria-label="Close cart"><span class="material-symbols-outlined">close</span></button>
+      <button aria-label="Close" class="icon-only" id="closeCart" >×</button>
     </div>
     <div class="cart-items" id="cartItems"></div>
     <div class="drawer-footer">
       <div class="total-row"><span>Total</span><span id="cartTotal">₹0</span></div>
       <button class="checkout" id="checkoutBtn">Place Order</button>
-      <button class="nav-btn" id="emptyCart"><span class="material-symbols-outlined">delete</span>Empty cart</button>
+      <button class="nav-btn" id="emptyCart">Empty cart</button>
       <div class="status" id="cartStatus"></div>
     </div>
   </aside>
@@ -544,7 +171,7 @@
           <h2 id="authTitle">Login</h2>
           <p id="authSubtitle">Use your password first, then verify the email OTP.</p>
         </div>
-        <button class="icon-only" id="closeAuth"><span class="material-symbols-outlined">close</span></button>
+        <button aria-label="Close" class="icon-only" id="closeAuth">×</button>
       </div>
       <div class="auth-tabs" role="tablist" aria-label="Account forms">
         <button class="auth-tab active" id="loginTab" type="button">Login</button>
@@ -580,9 +207,9 @@
       <div class="auth-head">
         <div>
           <h2>Choose payment</h2>
-          <p>Complete payment first, then we will place the order and send the receipt email.</p>
+          <p>Demo checkout records an order as paid. No money is collected, keys issued or items shipped.</p>
         </div>
-        <button class="icon-only" id="closePayment"><span class="material-symbols-outlined">close</span></button>
+        <button aria-label="Close" class="icon-only" id="closePayment">×</button>
       </div>
       <div class="payment-summary">
         <strong id="paymentUserName">Customer</strong>
@@ -592,21 +219,21 @@
       <div class="payment-options">
         <button class="payment-option active" type="button" data-payment-method="UPI">
           <span><strong>UPI</strong><br><span class="auth-note">Google Pay, PhonePe, Paytm</span></span>
-          <span class="material-symbols-outlined">qr_code_2</span>
+          
         </button>
         <button class="payment-option" type="button" data-payment-method="Card">
           <span><strong>Card</strong><br><span class="auth-note">Credit or debit card</span></span>
-          <span class="material-symbols-outlined">credit_card</span>
+          
         </button>
         <button class="payment-option" type="button" data-payment-method="Net Banking">
           <span><strong>Net Banking</strong><br><span class="auth-note">Pay from your bank</span></span>
-          <span class="material-symbols-outlined">account_balance</span>
+          
         </button>
       </div>
       <div class="form-grid">
         <input id="paymentAddress" type="text" placeholder="Delivery address">
         <input id="paymentPhone" type="tel" placeholder="Phone number">
-        <button id="confirmPaymentBtn" type="button">Pay now and place order</button>
+        <button id="confirmPaymentBtn" type="button">Place demo order</button>
       </div>
       <div class="status" id="paymentStatus"></div>
     </div>
@@ -618,15 +245,23 @@
     const PENDING_AUTH_EMAIL_KEY = 'googleStorePendingAuthEmail';
 
     const products = [
-      { id: 'home-buds', name: 'Neckband Earphones', price: 1299, image: 'https://cdn.tmobile.com/content/dam/t-mobile/en-p/accessories/840244604554/840244604554-frontimage.png', sub: 'Widest Range', deal: 'Up to 90% Off' },
-      { id: 'home-watch', name: 'Classic Digital Watch', price: 2199, image: 'https://m.media-amazon.com/images/I/61ybeKQto8L._AC_UY1000_.jpg', sub: 'Top Offers', deal: 'Up to 10% Off' },
-      { id: 'home-cars', name: 'Mini Racing Cars', price: 799, image: 'https://5.imimg.com/data5/SELLER/Default/2025/7/529541600/CA/PV/XO/240648152/26-1000x1000.jpg', sub: 'Popular', deal: 'Top Rated' },
-      { id: 'home-dryfruit', name: 'Premium Dry Fruits', price: 999, image: 'https://tse3.mm.bing.net/th/id/OIP.qq15sTtaZ_LzPWs878W50AHaJ4?pid=Api&P=0&h=180', sub: 'Top Deals', deal: 'Top Rated' },
-      { id: 'home-pixel10', name: 'Pixel 10 Pro', price: 99800, image: 'https://www.lesmobiles.com/upload/media/Google_Pixel-10-Pro-concept_intro.jpg', sub: 'AI camera phone', deal: 'Bank Offer' },
-      { id: 'home-pixelbook', name: 'Pixelbook Go', price: 84999, image: 'https://www.principledtechnologies.com/benchmarkxprt/spotlight/wp-content/uploads/2019/11/Google-Pixelbook-Go_Face.png', sub: 'Chromebook', deal: 'Hot Deal' },
-      { id: 'home-nest', name: 'Nest Audio', price: 8999, image: 'https://static1.xdaimages.com/wordpress/wp-content/uploads/2023/03/google-nest-audio-on-transparent-background.png', sub: 'Smart speaker', deal: 'Free Delivery' },
-      { id: 'home-fashion', name: 'Fashion Essentials', price: 1499, image: 'https://cdn-icons-png.flaticon.com/512/3205/3205438.png', sub: 'Fresh styles', deal: 'New Season' }
-    ];
+      ['1551360','Forza Horizon 5',3499,'PC · Steam','Digital code','Racing'],
+      ['1245620','Elden Ring',2999,'PS5','Game disc','Action RPG'],
+      ['1091500','Cyberpunk 2077',2499,'PC · Steam','Digital code','Action RPG'],
+      ['1174180','Red Dead Redemption 2',2199,'PS4','Game disc','Western'],
+      ['ps5','PlayStation 5',54990,'Sony · Disc edition','Console'],
+      ['1817070','Spider-Man Remastered',3999,'PC · Steam','Digital code','Action'],
+      ['1593500','God of War',1499,'PS4','Game disc','Adventure'],
+      ['switch','Nintendo Switch',26999,'Nintendo · Neon','Console'],
+      ['2358720','Black Myth: Wukong',4999,'PS5','Game disc','Action RPG'],
+      ['1086940',"Baldur’s Gate 3",2999,'PC · Steam','Digital code','RPG'],
+      ['292030','The Witcher 3',1999,'Xbox One','Game disc','RPG'],
+      ['1145360','Hades',1100,'PC · Steam','Digital code','Roguelike']
+    ].map(([art,title,price,platform,deal,genre]) => ({
+      id: 'pv-'+art, title, price, deal, genre, art, sub: platform,
+      name: title+' — '+platform+' · '+deal,
+      image: 'art/'+art+(deal==='Console'?'.png':'.jpg')
+    }));
 
     let cart = {};
     let historyLoadedForEmail = '';
@@ -750,6 +385,7 @@
       `, 'No services opened yet.');
     }
     function showHistorySection() {
+      el('historySection').hidden = false;
       document.getElementById('historySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
       loadHistory(true).catch(err => {
         document.getElementById('ordersList').innerHTML = `<div class="auth-note">${err.message}</div>`;
@@ -787,6 +423,7 @@
       return true;
     }
     function logout() {
+      el('historySection').hidden = true;
       localStorage.removeItem(USER_KEY);
       localStorage.removeItem(PENDING_AUTH_EMAIL_KEY);
       historyLoadedForEmail = '';
@@ -799,21 +436,55 @@
       loadHistory().catch(() => {});
     }
 
-    function renderProducts(targetId, list) {
-      const target = document.getElementById(targetId);
-      target.innerHTML = list.map(product => `
-        <article class="product-card">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
-          <div class="product-info">
-            <div class="product-sub">${product.sub}</div>
-            <div class="product-title">${product.name}</div>
-            <div class="deal">${product.deal}</div>
-            <div class="price">${fmt(product.price)}</div>
-          </div>
-          <button class="add-btn" data-add="${product.id}">Add to Cart</button>
-        </article>
-      `).join('');
+    const el = id => document.getElementById(id);
+    let slide = 0;
+    function feature(index) {
+      slide = (index+3)%3;
+      const p = products[slide];
+      el('hero').style.backgroundImage = 'url(art/hero'+p.art+'.jpg)';
+      el('title').textContent = p.title;
+      el('meta').textContent = [p.genre,p.sub,p.deal].join('  •  ');
+      el('cost').textContent = fmt(p.price);
+      el('featuredAdd').dataset.add = p.id;
+      el('dots').innerHTML = products.slice(0,3).map((_,i)=>'<i class="'+(slide===i?'on':'')+'"></i>').join('');
     }
+    el('next').onclick = () => feature(slide+1);
+    el('prev').onclick = () => feature(slide-1);
+
+    let type = '';
+    function renderProducts() {
+      const query = el('searchInput').value.trim().toLowerCase();
+      const order = Number(el('sort').value);
+      const list = products.filter(p => (!type || p.deal===type) &&
+        (p.name+' '+(p.genre||'')).toLowerCase().includes(query));
+      if (order) list.sort((a,b)=>order*(a.price-b.price));
+      el('hero').hidden = Boolean(query || type);
+      el('empty').hidden = !!list.length;
+      el('grabProducts').innerHTML = list.map(p => `
+        <article>
+          <img class="${p.deal==='Console'?'hardware':''}" src="${p.image}" alt="" loading="lazy">
+          <div class="info">
+            <small>${p.sub} <span>${p.deal}</span></small>
+            <h3>${p.title}</h3>
+            <div class="row"><strong>${fmt(p.price)}</strong>
+              <button data-add="${p.id}" aria-label="Add ${p.title} to cart">+ Add</button>
+            </div>
+          </div>
+        </article>`).join('');
+    }
+    el('filters').onclick = event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      type = button.dataset.type;
+      for (const item of el('filters').children) item.setAttribute('aria-pressed',item===button);
+      renderProducts();
+    };
+    el('reset').onclick = () => {
+      el('searchInput').value = '';
+      el('filters').firstElementChild.click();
+    };
+    el('sort').onchange = renderProducts;
+    el('searchInput').oninput = renderProducts;
 
     function renderCart() {
       const ids = Object.keys(cart);
@@ -839,7 +510,7 @@
                   <button data-inc="${id}">+</button>
                 </div>
               </div>
-              <button class="icon-only" data-remove="${id}" aria-label="Remove"><span class="material-symbols-outlined">delete</span></button>
+              <button class="icon-only" data-remove="${id}" aria-label="Remove">Remove</button>
             </div>
           `;
         }).join('');
@@ -1070,8 +741,8 @@
       }
     }
 
-    renderProducts('grabProducts', products.slice(0, 4));
-    renderProducts('popularProducts', products.slice(4));
+    feature(0);
+    renderProducts();
     document.body.addEventListener('click', event => {
       const add = event.target.closest('[data-add]');
       if (add) addToCart(add.dataset.add);
@@ -1104,10 +775,6 @@
       try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
       showHistorySection();
     };
-    document.getElementById('historyRailBtn').onclick = () => {
-      try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
-      showHistorySection();
-    };
     document.getElementById('historyServiceBtn').onclick = () => {
       try { requireUser(); } catch (err) { setStatus(err.message); openAuth('login'); return; }
       showHistorySection();
@@ -1128,12 +795,6 @@
     document.getElementById('signupSubmit').onclick = signup;
     document.getElementById('verifyLoginSubmit').onclick = verifyLoginOtp;
     document.getElementById('verifySignupSubmit').onclick = verifySignupOtp;
-    document.getElementById('searchInput').addEventListener('input', event => {
-      const q = event.target.value.toLowerCase();
-      const results = products.filter(product => `${product.name} ${product.sub} ${product.deal}`.toLowerCase().includes(q));
-      renderProducts('grabProducts', results.slice(0, 4));
-      renderProducts('popularProducts', results.slice(4, 8));
-    });
     document.querySelectorAll('[data-auth-required="true"]').forEach(link => {
       link.addEventListener('click', event => {
         event.preventDefault();
